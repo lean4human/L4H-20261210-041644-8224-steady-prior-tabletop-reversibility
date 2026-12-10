@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041644-8224-steady-prior-tabletop-reversibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a unitary interaction $U$ between a finite-dimensional system $S$ and environment $E$. With forward environmental state $\\xi$, the channel is\n$$\n\\mathcal{N}(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes\\xi)U^\\dagger\\right].\n$$\nLet $\\gamma$ be a full-rank prior state on $S$. Assume $\\mathcal{N}(\\gamma)=\\gamma$. Its Petz recovery map is\n$$\n\\mathcal{R}_\\gamma(X)=\\gamma^{1/2}\\mathcal{N}^\\dagger\\!\\left(\\mathcal{N}(\\gamma)^{-1/2}X\\mathcal{N}(\\gamma)^{-1/2}\\right)\\gamma^{1/2},\n$$\nwhere $\\mathcal{N}^\\dagger$ is the Hilbert–Schmidt adjoint and $\\operatorname{Tr}_E$ is the partial trace over $E$.\n\nFor every choice of $S,E,U,\\xi,\\gamma$ satisfying these hypotheses, does there exist a density matrix $\\eta$ on $E$ such that\n$$\n\\mathcal{R}_\\gamma(X)=\\operatorname{Tr}_E\\!\\left[U^\\dagger(X\\otimes\\eta)U\\right]\n$$\nfor every complex matrix $X$ on $S$? The reverse implementation uses the adjoint of the given interaction $U$.",
+          "title": "Does a steady prior imply tabletop time reversibility?",
+          "value": "The question tests whether stationarity of the prior suffices to implement its Petz recovery map by reversing the original interaction and preparing an environmental state."
+        },
+        "zh": {
+          "statement": "设 $S$ 为有限维系统，$E$ 为有限维环境，二者之间的酉相互作用 $U$ 已给定。以前向环境态 $\\xi$ 定义信道\n$$\n\\mathcal{N}(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes\\xi)U^\\dagger\\right].\n$$\n设 $\\gamma$ 是 $S$ 上的满秩先验态，满足稳态条件 $\\mathcal{N}(\\gamma)=\\gamma$。相应的 Petz 恢复映射为\n$$\n\\mathcal{R}_\\gamma(X)=\\gamma^{1/2}\\mathcal{N}^\\dagger\\!\\left(\\mathcal{N}(\\gamma)^{-1/2}X\\mathcal{N}(\\gamma)^{-1/2}\\right)\\gamma^{1/2},\n$$\n其中 $\\mathcal{N}^\\dagger$ 是 Hilbert–Schmidt 伴随，$\\operatorname{Tr}_E$ 表示对环境 $E$ 取偏迹。\n\n对满足这些假设的任意 $S,E,U,\\xi,\\gamma$，是否存在 $E$ 上的密度矩阵 $\\eta$，使得对 $S$ 上的每个复矩阵 $X$ 都有\n$$\n\\mathcal{R}_\\gamma(X)=\\operatorname{Tr}_E\\!\\left[U^\\dagger(X\\otimes\\eta)U\\right]?\n$$\n反向实现使用给定相互作用 $U$ 的伴随。",
+          "title": "稳态先验是否蕴含桌面时间可逆性？",
+          "value": "此题检验先验态的稳态条件能否保证只需反向运行原相互作用并制备环境态，即可实现相应的 Petz 恢复映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minjeong Song",
+          "Hyukjoon Kwon",
+          "Valerio Scarani"
+        ],
+        "locator": "§ V (Discussion), item 2, printed p. 9 (PDF p. 9). Definitions 1–2 and Eqs. (1)–(5) are on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Song, Kwon and Scarani posed the stationarity question in item 2. TrureTuring contributors refuted the universal assertion for full-rank steady priors with a three-dimensional system and a three-dimensional environment in the linked Lean result.",
+        "revision": "e53fae66b83f640cb07eb88328d8c6d912c8ef7d",
+        "sha256": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af"
+      },
+      "state": "preparing",
+      "target_digest": "98f99627252ea9a568d5a4ea9e5e8f4ad38a27ff6c3d50cc32a5b0767635bbdc"
+    }
+  }
 }
