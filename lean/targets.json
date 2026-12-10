@@ -24,6 +24,30 @@
           "value": "此题检验先验态的稳态条件能否保证只需反向运行原相互作用并制备环境态，即可实现相应的 Petz 恢复映射。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes empty state spaces. A singular forward environmental state or reverse environmental state is allowed. Positive definiteness of γ together with stationarity provides the output inverse root in Eq. (2).",
+        "correspondence": {
+          "conclusion": "For each admissible dilation and prior there is one environmental density matrix η that realizes the Petz recovery map on every complex system matrix by running the same joint unitary backwards.",
+          "correspondence": "The target is the positive universal implication in item 2. Definition 2 and Eq. (5) identify equality of the maps. The universal input quantifier expresses that equality directly, including all entries and all complex matrices.",
+          "definitions": "The target takes the partial trace over the right tensor factor E, uses the Hilbert–Schmidt adjoint of the forward map, forms the Petz map with the positive roots and the output inverse roots, and reverses the same U with a chosen environmental state.",
+          "hypotheses": "The system and environment are finite, U is unitary on their tensor product, the environmental input is positive semidefinite of trace one, and the prior is positive definite of trace one and fixed by the forward channel.",
+          "reviewer": "site-review-OOkJr_rbv3IpjunznA_HYpps83iuU3jR1XB2dPdigF4",
+          "scope": "The formulation uses finite-dimensional matrices and exact reversal at the given interaction. The question is item 2. The all-times conditions discussed after Definition 3 and in item 3 concern a Hamiltonian family.",
+          "source_statement": "Song, Kwon and Scarani, arXiv:2510.26895v1, § V item 2, p. 9, ask whether a steady prior always implies tabletop time reversibility. Section II p. 2 supplies the definitions, the full-rank convention, and Eqs. (1)–(5)."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its maps directly with complex matrices, Kronecker products, conjugate transposes, and CFC square roots. The TrureTuring result is cited as separate solution evidence.",
+        "domains": "S and E index finite complex matrix algebras, and joint indices are ordered S × E. X is a general complex system matrix. Both the original environment and the reverse environment have index E.",
+        "evidence": {
+          "audit_sha256": "7bdcb8a0b3cd2993a53abd8d9ddf60e2900f83cb0d8252a8af00a53f3a7605cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9c28d4a54350805565cce8b2eb9507e8b6af17e6a0b17c695bf1368e9944480"
+        },
+        "nonvacuity": "Identity interaction with a normalized environmental state and any full-rank system density matrix gives an admissible steady prior. The recorded qutrit refutation also satisfies all forward hypotheses.",
+        "preparer": "site-publication-e53fae66b83f640cb07eb88328d8c6d912c8ef7d",
+        "reviewer": "site-review-OOkJr_rbv3IpjunznA_HYpps83iuU3jR1XB2dPdigF4",
+        "source_sha256": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af",
+        "target_digest": "98f99627252ea9a568d5a4ea9e5e8f4ad38a27ff6c3d50cc32a5b0767635bbdc"
+      },
       "source": {
         "authors": [
           "Minjeong Song",
@@ -36,7 +60,7 @@
         "revision": "e53fae66b83f640cb07eb88328d8c6d912c8ef7d",
         "sha256": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98f99627252ea9a568d5a4ea9e5e8f4ad38a27ff6c3d50cc32a5b0767635bbdc"
     }
   }

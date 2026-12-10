@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a unitary interaction $U$ between a finite-dimensional system $S$ and environment $E$.",
+      "id": "finite-dilation-domain",
+      "lean_fragment": "  ∀ (S E : Type) [Fintype S] [DecidableEq S] [Fintype E] [DecidableEq E]\n    (U : Matrix (S × E) (S × E) ℂ) (ξ : Matrix E E ℂ) (γ : Matrix S S ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$U$ is unitary on $S\\otimes E$. The matrix $\\xi$ is positive semidefinite with trace one. The matrix $\\gamma$ is positive definite with trace one",
+      "id": "physical-inputs",
+      "lean_fragment": "    U ∈ Matrix.unitaryGroup (S × E) ℂ → ξ.PosSemidef → ξ.trace = 1 → γ.PosDef → γ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{N}(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes\\xi)U^\\dagger\\right].",
+      "id": "forward-channel",
+      "lean_fragment": "  SteadyPriorReversibility.partialTrace (U * (X ⊗ₖ ξ) * Uᴴ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\mathcal{N}^\\dagger$ is the Hilbert–Schmidt adjoint and $\\operatorname{Tr}_E$ is the partial trace over $E$.",
+      "id": "channel-adjoint",
+      "lean_fragment": "  SteadyPriorReversibility.partialTrace\n    (Uᴴ * (Y ⊗ₖ (1 : Matrix E E ℂ)) * U * ((1 : Matrix S S ℂ) ⊗ₖ ξ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\mathcal{N}(\\gamma)=\\gamma$.",
+      "id": "stationary-prior",
+      "lean_fragment": "    SteadyPriorReversibility.channel U ξ γ = γ → SteadyPriorReversibility.IsTTR U ξ γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{R}_\\gamma(X)=\\gamma^{1/2}\\mathcal{N}^\\dagger\\!\\left(\\mathcal{N}(\\gamma)^{-1/2}X\\mathcal{N}(\\gamma)^{-1/2}\\right)\\gamma^{1/2},",
+      "id": "petz-recovery",
+      "lean_fragment": "  let inverseRoot := (CFC.sqrt (SteadyPriorReversibility.channel U ξ γ))⁻¹\n  CFC.sqrt γ * SteadyPriorReversibility.channelAdjoint U ξ (inverseRoot * X * inverseRoot) * CFC.sqrt γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reverse state $\\eta$ is positive semidefinite with trace one and must work for all $X$.",
+      "id": "reverse-state",
+      "lean_fragment": "  ∃ η : Matrix E E ℂ, η.PosSemidef ∧ η.trace = 1 ∧\n    ∀ X, SteadyPriorReversibility.petz U ξ γ X = SteadyPriorReversibility.tabletopReverse U η X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{R}_\\gamma(X)=\\operatorname{Tr}_E\\!\\left[U^\\dagger(X\\otimes\\eta)U\\right]",
+      "id": "fixed-unitary-reverse",
+      "lean_fragment": "  SteadyPriorReversibility.partialTrace (Uᴴ * (X ⊗ₖ η) * U)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e53fae66b83f640cb07eb88328d8c6d912c8ef7d",
+  "reading": {
+    "en": {
+      "contribution": "The finite complex matrix target specifies the dilation, the Petz map, and the reverse implementation as exact maps. It places the reverse environmental density matrix before the universal quantifier over inputs.",
+      "credit": "Minjeong Song, Hyukjoon Kwon and Valerio Scarani pose the steady-prior question in Discussion item 2. The cited TrureTuring contributors supply the separate fixed qutrit refutation.",
+      "motivation": "Stationarity keeps the prior fixed under the forward channel. The question asks whether it also guarantees a realization of the Petz map using the same interaction and a prepared environmental state.",
+      "statement": "Fix a unitary interaction $U$ between a finite-dimensional system $S$ and environment $E$. With forward environmental state $\\xi$, the channel is\n$$\n\\mathcal{N}(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes\\xi)U^\\dagger\\right].\n$$\nLet $\\gamma$ be a full-rank prior state on $S$. Assume $\\mathcal{N}(\\gamma)=\\gamma$. Its Petz recovery map is\n$$\n\\mathcal{R}_\\gamma(X)=\\gamma^{1/2}\\mathcal{N}^\\dagger\\!\\left(\\mathcal{N}(\\gamma)^{-1/2}X\\mathcal{N}(\\gamma)^{-1/2}\\right)\\gamma^{1/2},\n$$\nwhere $\\mathcal{N}^\\dagger$ is the Hilbert–Schmidt adjoint and $\\operatorname{Tr}_E$ is the partial trace over $E$.\n\nFor every choice of $S,E,U,\\xi,\\gamma$ satisfying these hypotheses, does there exist a density matrix $\\eta$ on $E$ such that\n$$\n\\mathcal{R}_\\gamma(X)=\\operatorname{Tr}_E\\!\\left[U^\\dagger(X\\otimes\\eta)U\\right]\n$$\nfor every complex matrix $X$ on $S$? The reverse implementation uses the adjoint of the given interaction $U$.",
+      "title": "Does a steady prior imply tabletop time reversibility?"
+    },
+    "zh": {
+      "contribution": "有限复矩阵目标明确给出前向膨胀、Petz 恢复映射与反向实现，并要求所选的同一个反向环境密度矩阵对全部输入成立。",
+      "credit": "稳态先验问题由 Minjeong Song、Hyukjoon Kwon 与 Valerio Scarani 在讨论第 2 项提出。所引三能级反例由 TrureTuring 贡献者另行给出。",
+      "motivation": "稳态条件保证前向信道保持先验态。原题询问这一条件能否进一步保证只需反向运行给定相互作用并制备环境态，就能实现相应的 Petz 恢复映射。",
+      "statement": "设 $S$ 为有限维系统，$E$ 为有限维环境，二者之间的酉相互作用 $U$ 已给定。以前向环境态 $\\xi$ 定义信道\n$$\n\\mathcal{N}(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes\\xi)U^\\dagger\\right].\n$$\n设 $\\gamma$ 是 $S$ 上的满秩先验态，满足稳态条件 $\\mathcal{N}(\\gamma)=\\gamma$。相应的 Petz 恢复映射为\n$$\n\\mathcal{R}_\\gamma(X)=\\gamma^{1/2}\\mathcal{N}^\\dagger\\!\\left(\\mathcal{N}(\\gamma)^{-1/2}X\\mathcal{N}(\\gamma)^{-1/2}\\right)\\gamma^{1/2},\n$$\n其中 $\\mathcal{N}^\\dagger$ 是 Hilbert–Schmidt 伴随，$\\operatorname{Tr}_E$ 表示对环境 $E$ 取偏迹。\n\n对满足这些假设的任意 $S,E,U,\\xi,\\gamma$，是否存在 $E$ 上的密度矩阵 $\\eta$，使得对 $S$ 上的每个复矩阵 $X$ 都有\n$$\n\\mathcal{R}_\\gamma(X)=\\operatorname{Tr}_E\\!\\left[U^\\dagger(X\\otimes\\eta)U\\right]?\n$$\n反向实现使用给定相互作用 $U$ 的伴随。",
+      "title": "稳态先验是否蕴含桌面时间可逆性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041644-8224-steady-prior-tabletop-reversibility",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes empty state spaces. A singular forward environmental state or reverse environmental state is allowed. Positive definiteness of γ together with stationarity provides the output inverse root in Eq. (2).",
+    "correspondence": {
+      "conclusion": "For each admissible dilation and prior there is one environmental density matrix η that realizes the Petz recovery map on every complex system matrix by running the same joint unitary backwards.",
+      "correspondence": "The target is the positive universal implication in item 2. Definition 2 and Eq. (5) identify equality of the maps. The universal input quantifier expresses that equality directly, including all entries and all complex matrices.",
+      "definitions": "The target takes the partial trace over the right tensor factor E, uses the Hilbert–Schmidt adjoint of the forward map, forms the Petz map with the positive roots and the output inverse roots, and reverses the same U with a chosen environmental state.",
+      "hypotheses": "The system and environment are finite, U is unitary on their tensor product, the environmental input is positive semidefinite of trace one, and the prior is positive definite of trace one and fixed by the forward channel.",
+      "reviewer": "site-review-OOkJr_rbv3IpjunznA_HYpps83iuU3jR1XB2dPdigF4",
+      "scope": "The formulation uses finite-dimensional matrices and exact reversal at the given interaction. The question is item 2. The all-times conditions discussed after Definition 3 and in item 3 concern a Hamiltonian family.",
+      "source_statement": "Song, Kwon and Scarani, arXiv:2510.26895v1, § V item 2, p. 9, ask whether a steady prior always implies tabletop time reversibility. Section II p. 2 supplies the definitions, the full-rank convention, and Eqs. (1)–(5)."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its maps directly with complex matrices, Kronecker products, conjugate transposes, and CFC square roots. The TrureTuring result is cited as separate solution evidence.",
+    "domains": "S and E index finite complex matrix algebras, and joint indices are ordered S × E. X is a general complex system matrix. Both the original environment and the reverse environment have index E.",
+    "nonvacuity": "Identity interaction with a normalized environmental state and any full-rank system density matrix gives an admissible steady prior. The recorded qutrit refutation also satisfies all forward hypotheses.",
+    "preparer": "site-publication-e53fae66b83f640cb07eb88328d8c6d912c8ef7d",
+    "reviewer": "site-review-OOkJr_rbv3IpjunznA_HYpps83iuU3jR1XB2dPdigF4",
+    "source_sha256": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af",
+    "target_digest": "98f99627252ea9a568d5a4ea9e5e8f4ad38a27ff6c3d50cc32a5b0767635bbdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minjeong Song",
+      "Hyukjoon Kwon",
+      "Valerio Scarani"
+    ],
+    "locator": "§ V (Discussion), item 2, printed p. 9 (PDF p. 9). Definitions 1–2 and Eqs. (1)–(5) are on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Song, Kwon and Scarani posed the stationarity question in item 2. TrureTuring contributors refuted the universal assertion for full-rank steady priors with a three-dimensional system and a three-dimensional environment in the linked Lean result.",
+    "revision": "e53fae66b83f640cb07eb88328d8c6d912c8ef7d",
+    "sha256": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af"
+  },
+  "source_digest": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af",
+  "sources": {
+    "README.md": {
+      "sha256": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder Kronecker\n\nvariable {S E : Type} [Fintype S] [DecidableEq S] [Fintype E] [DecidableEq E]\n\nnoncomputable def SteadyPriorReversibility.partialTrace\n    (joint : Matrix (S × E) (S × E) ℂ) : Matrix S S ℂ :=\n  fun a b => ∑ e, joint (a, e) (b, e)\n\n/-- Forward channel from Eq. (1). -/\nnoncomputable def SteadyPriorReversibility.channel\n    (U : Matrix (S × E) (S × E) ℂ) (ξ : Matrix E E ℂ)\n    (X : Matrix S S ℂ) : Matrix S S ℂ :=\n  SteadyPriorReversibility.partialTrace (U * (X ⊗ₖ ξ) * Uᴴ)\n\n/-- Hilbert–Schmidt adjoint of the forward channel. -/\nnoncomputable def SteadyPriorReversibility.channelAdjoint\n    (U : Matrix (S × E) (S × E) ℂ) (ξ : Matrix E E ℂ)\n    (Y : Matrix S S ℂ) : Matrix S S ℂ :=\n  SteadyPriorReversibility.partialTrace\n    (Uᴴ * (Y ⊗ₖ (1 : Matrix E E ℂ)) * U * ((1 : Matrix S S ℂ) ⊗ₖ ξ))\n\n/-- Petz recovery map from Eq. (2). -/\nnoncomputable def SteadyPriorReversibility.petz\n    (U : Matrix (S × E) (S × E) ℂ) (ξ : Matrix E E ℂ)\n    (γ X : Matrix S S ℂ) : Matrix S S ℂ :=\n  let inverseRoot := (CFC.sqrt (SteadyPriorReversibility.channel U ξ γ))⁻¹\n  CFC.sqrt γ * SteadyPriorReversibility.channelAdjoint U ξ (inverseRoot * X * inverseRoot) * CFC.sqrt γ\n\n/-- Tabletop reverse map from Eq. (3). -/\nnoncomputable def SteadyPriorReversibility.tabletopReverse\n    (U : Matrix (S × E) (S × E) ℂ) (η : Matrix E E ℂ)\n    (X : Matrix S S ℂ) : Matrix S S ℂ :=\n  SteadyPriorReversibility.partialTrace (Uᴴ * (X ⊗ₖ η) * U)\n\n/-- A single environmental density matrix implements the Petz map on all inputs. -/\ndef SteadyPriorReversibility.IsTTR\n    (U : Matrix (S × E) (S × E) ℂ) (ξ : Matrix E E ℂ) (γ : Matrix S S ℂ) : Prop :=\n  ∃ η : Matrix E E ℂ, η.PosSemidef ∧ η.trace = 1 ∧\n    ∀ X, SteadyPriorReversibility.petz U ξ γ X = SteadyPriorReversibility.tabletopReverse U η X\n\n/-- Universal assertion in Song, Kwon and Scarani, § V, item 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S E : Type) [Fintype S] [DecidableEq S] [Fintype E] [DecidableEq E]\n    (U : Matrix (S × E) (S × E) ℂ) (ξ : Matrix E E ℂ) (γ : Matrix S S ℂ),\n    U ∈ Matrix.unitaryGroup (S × E) ℂ → ξ.PosSemidef → ξ.trace = 1 → γ.PosDef → γ.trace = 1 →\n    SteadyPriorReversibility.channel U ξ γ = γ → SteadyPriorReversibility.IsTTR U ξ γ\n",
+    "state": "preparing",
+    "target_digest": "98f99627252ea9a568d5a4ea9e5e8f4ad38a27ff6c3d50cc32a5b0767635bbdc"
+  },
+  "target_id": "proposition"
+}
