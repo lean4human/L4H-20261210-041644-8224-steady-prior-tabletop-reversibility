@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit trace-one assumptions exclude an empty system or environment despite the general index types.",
+      "clause": "finite-dilation-domain",
+      "conclusion": "The implication is about each given dilation and prior. The existential reverse state stays on the same E.",
+      "definitions": "Joint matrices use S × E with system and environment in tensor-factor order. The scalar field is ℂ.",
+      "dependencies": "Fintype and DecidableEq supply finite sums and matrix operations. Every finite-dimensional matrix realization admits such indices.",
+      "hypotheses": "This binder sets the finite matrix spaces. The forward hypotheses restrict the matrices in the following line.",
+      "nonvacuity": "The finite domain contains one-dimensional instances and the three-dimensional system and environment of the fixed refutation.",
+      "quantifiers": "The target ranges over both finite index types, then over every U, ξ and γ on the stated spaces.",
+      "scope_and_credit": "This is the finite-dimensional formulation of § II and § V item 2 of Song, Kwon and Scarani.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prior convention excludes singular priors. Rank-deficient ξ is permitted, including a pure environmental state.",
+      "clause": "physical-inputs",
+      "conclusion": "Together with the steady equality these hypotheses trigger the existence assertion for the reverse environment.",
+      "definitions": "Matrix.unitaryGroup expresses unitarity. PosSemidef plus trace one describes ξ, and PosDef plus trace one describes γ.",
+      "dependencies": "The target uses Mathlib matrix positivity, trace and unitary group, all specialized to complex matrices.",
+      "hypotheses": "The forward environmental density is normalized and may be singular. The prior is normalized and full rank.",
+      "nonvacuity": "In dimension one, U = 1, ξ = 1 and γ = 1 satisfy the unitary and density conditions and the steady equality.",
+      "quantifiers": "Unitarity and both state conditions are hypotheses for each universally quantified choice of U, ξ and γ.",
+      "scope_and_credit": "Section II, Eq. (1) and the text after Eq. (2) fix these physical inputs. Eq. (5) addresses the separate reverse state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial trace continues to work with a one-dimensional environment or a singular environmental density matrix.",
+      "clause": "forward-channel",
+      "conclusion": "The formula is the forward dilation of Eq. (1), with U on the left and its conjugate transpose on the right.",
+      "definitions": "The environment trace sums joint entries at (a,e),(b,e). The larger product uses the matrix Kronecker product.",
+      "dependencies": "Target lines 8–16 use a finite sum over E, Kronecker product, matrix multiplication and conjugate transpose.",
+      "hypotheses": "The formula makes sense for arbitrary matrices. Unitarity and the environmental density assumptions make it a channel.",
+      "nonvacuity": "Identity U makes the output equal to X for every normalized ξ, exhibiting a concrete forward map.",
+      "quantifiers": "The forward channel is evaluated on any complex system matrix for the given U and forward state ξ.",
+      "scope_and_credit": "Equation (1) supplies this fixed-dilation convention, which feeds the steady premise and the Petz construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjoint construction needs only the density convention on ξ and uses no inverse environmental matrix.",
+      "clause": "channel-adjoint",
+      "conclusion": "Cyclicity of the full trace and the partial trace pairing give the adjoint of the forward map in Eq. (1).",
+      "definitions": "The trace pairing lifts Y to Y ⊗ I_E, conjugates by Uᴴ and U, and contracts against I_S ⊗ ξ.",
+      "dependencies": "The entry-sum partial trace of Target lines 8–10 is used again in the explicit adjoint at lines 19–23.",
+      "hypotheses": "Hermiticity of ξ, supplied by positive semidefiniteness, gives the stated Hilbert–Schmidt adjoint convention.",
+      "nonvacuity": "With identity U and trace-one ξ the adjoint sends Y to Y, as required for the identity channel.",
+      "quantifiers": "The adjoint acts on every complex matrix Y for the same forward U and ξ as the channel.",
+      "scope_and_credit": "The adjoint is the operation in Definition 1, Eq. (2). The frozen term expands it for the source dilation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since γ is positive definite, exact stationarity makes the output prior positive definite as well.",
+      "clause": "stationary-prior",
+      "conclusion": "The target passes from exact equality of the forward output prior to the assertion IsTTR U ξ γ.",
+      "definitions": "The output of the forward map at γ equals γ as a matrix. This is the steady-state condition in item 2.",
+      "dependencies": "The premise refers directly to channel at γ and supplies the invertibility needed by the square root inverse.",
+      "hypotheses": "Stationarity is the last premise after unitarity, normalization and the positivity conditions on the states.",
+      "nonvacuity": "The identity channel fixes every full-rank density matrix. The fixed qutrit declaration records a further stationary instance.",
+      "quantifiers": "The steady equation concerns the same γ supplied for each choice of U and ξ in the universal implication.",
+      "scope_and_credit": "The authors pose stationarity as the proposed sufficient condition in § V item 2. The fixed upstream result refutes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The output inverse root is legitimate throughout the quantified hypotheses. Inputs X can be singular or non-Hermitian.",
+      "clause": "petz-recovery",
+      "conclusion": "The ordering of the products and the adjoint application implements the recovery map of Definition 1, Eq. (2).",
+      "definitions": "The two inner factors are the inverse of the positive square root of the output prior. The outer factors are the positive square root of γ.",
+      "dependencies": "Mathlib CFC.sqrt and matrix inverse encode the matrix functional calculus, and channelAdjoint supplies the adjoint in Eq. (2).",
+      "hypotheses": "The prior is positive definite, and stationarity makes the channel output of γ positive definite and its square root invertible.",
+      "nonvacuity": "For the identity channel and a positive definite prior, the inner inverse roots cancel the two outer square roots.",
+      "quantifiers": "The Petz map is evaluated at each X for the same U, ξ and γ that define the forward experiment and prior.",
+      "scope_and_credit": "Definition 1 fixes the Petz recovery formula while the steady premise is taken from the discussion question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "η may equal ξ or differ from it. Positive semidefiniteness also permits a singular reverse environmental state.",
+      "clause": "reverse-state",
+      "conclusion": "The same density matrix must make the reverse channel agree with the Petz map for every input.",
+      "definitions": "The source reverse state ξ′ is named η in the frozen files. It is a positive semidefinite complex E matrix of trace one.",
+      "dependencies": "Target lines 39–42 give one witness and pointwise equality, corresponding to Definition 2, Eqs. (4) and (5).",
+      "hypotheses": "The reverse state conditions are required of the witness and the forward hypotheses remain those of the outer implication.",
+      "nonvacuity": "For an identity dilation, any normalized environmental density matrix yields the identity reverse channel and serves as η.",
+      "quantifiers": "There is a single η for each U, ξ and γ, with η existentially bound before the universal input X.",
+      "scope_and_credit": "Definition 2 allows a newly prepared environmental state on E. Item 2 asks the existence question at the fixed interaction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality on density inputs would extend by complex linearity since density matrices span the matrix space. The target states full map equality directly.",
+      "clause": "fixed-unitary-reverse",
+      "conclusion": "Pointwise equality with the Petz map is the exact map equality in Eq. (4). Both maps are complex-linear, as used by the Choi condition of Eq. (5).",
+      "definitions": "Running the interaction backwards means conjugating X ⊗ η by Uᴴ on the left and U on the right, then tracing E.",
+      "dependencies": "The formula is Target lines 33–36 and is used unchanged on the right-hand side of IsTTR at line 42.",
+      "hypotheses": "This equality uses the same E and U from Eq. (1) and the reverse density condition from Eq. (5).",
+      "nonvacuity": "When U is the identity, the reverse channel sends X to X for each normalized η, giving a feasible exact reversal.",
+      "quantifiers": "The reverse formula holds for all system inputs if the chosen η is a witness. U is already fixed by the outer quantifier.",
+      "scope_and_credit": "The claimed sufficiency belongs to § V item 2. The separately attributed qutrit result negates the universal target in this same fixed-dilation sense.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9c28d4a54350805565cce8b2eb9507e8b6af17e6a0b17c695bf1368e9944480",
+  "repository": "lean4human/L4H-20261210-041644-8224-steady-prior-tabletop-reversibility",
+  "reviewer_operation": "site-review-OOkJr_rbv3IpjunznA_HYpps83iuU3jR1XB2dPdigF4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript follows § V item 2 of arXiv:2510.26895v1, with the finite fixed-dilation convention, the forward map, the adjoint and Petz recovery, the normalized states and full-rank prior convention of § II, and exact stationarity. The target expresses Definition 2 by one reverse environmental density matrix on E and equality on all complex inputs under the given adjoint unitary. The fixed trace-one conditions exclude empty system or environment. Each substantive part of the proposed universal implication is represented by an exact frozen manuscript excerpt and matching Lean fragment.",
+  "source_digest": "2a883c4304fbc1a68294b8cbc9445f4467f1fa938ed6261893ea943e1436f0af",
+  "target_id": "proposition"
+}
